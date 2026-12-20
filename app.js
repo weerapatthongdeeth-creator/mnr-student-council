@@ -135,42 +135,9 @@ const LEGAL_COPY = {
 
 const STORAGE_KEY = "mnr_council_feedback_v2";
 const THEME_KEY = "mnr_theme";
-const CMS_CACHE_KEY = "mnr_cms_cache_v1";
-const CMS_CACHE_TTL_MS = 2 * 60 * 1000; // 2 นาที
-// วาง URL เว็บแอปจาก google-apps-script.gs เพื่อเชื่อมข่าวสาร กำหนดการ และกล่องรับเรื่องเข้า Google Sheets จริง
-const CMS_ENDPOINT = "";
+const FEEDBACK_ENDPOINT = "";
 const IG_URL = "https://www.instagram.com/studentcouncil_mnr/";
 const FB_URL = "https://www.facebook.com/p/%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A0%E0%B8%B2%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99-Mattayomnakhonrangsit-school-100039844001466/";
-
-let activeNewsItems = NEWS_ITEMS;
-let activeSchedule = STAR_AWARDS_SCHEDULE;
-
-async function fetchCmsData() {
-  if (!CMS_ENDPOINT) return null;
-
-  try {
-    const cachedRaw = sessionStorage.getItem(CMS_CACHE_KEY);
-    if (cachedRaw) {
-      const cached = JSON.parse(cachedRaw);
-      if (cached && Date.now() - cached.savedAt < CMS_CACHE_TTL_MS) {
-        return cached.data;
-      }
-    }
-  } catch {}
-
-  try {
-    const res = await fetch(CMS_ENDPOINT, { method: "GET" });
-    if (!res.ok) return null;
-    const data = await res.json();
-    if (!data || data.ok === false) return null;
-    try {
-      sessionStorage.setItem(CMS_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data }));
-    } catch {}
-    return data;
-  } catch {
-    return null;
-  }
-}
 
 // Shared Footer + Detail Modal rendered once for all 5 pages
 const sharedFooterHost = document.getElementById("sharedFooter");
@@ -386,44 +353,26 @@ document.addEventListener("keydown", (e) => {
 // Star Awards Timeline (events.html)
 const timelineList = document.getElementById("timelineList");
 const roundFilters = document.getElementById("roundFilters");
-let currentRound = "prelim";
-let renderTimelineFn = null;
-
 if (timelineList) {
-  renderTimelineFn = (roundKey = currentRound) => {
-    currentRound = roundKey;
-    const rows = activeSchedule[roundKey] || [];
-    if (!rows.length) {
-      timelineList.innerHTML = `<div class="empty-state body-6">ยังไม่มีรายการกำหนดการในรอบนี้</div>`;
-      return;
-    }
+  const renderTimeline = (roundKey) => {
+    const rows = STAR_AWARDS_SCHEDULE[roundKey] || [];
     timelineList.innerHTML = rows
       .map(
         (item) => `
         <div class="timeline-row">
-          <span class="mono caption-1 timeline-time">${escapeHtml(item.time)}</span>
+          <span class="mono caption-1 timeline-time">${item.time}</span>
           <div>
-            <h3 class="title-2">${escapeHtml(item.title)}</h3>
-            <p class="body-6 timeline-detail">${escapeHtml(item.detail)}</p>
+            <h3 class="title-2">${item.title}</h3>
+            <p class="body-6 timeline-detail">${item.detail}</p>
           </div>
-          <span class="caption-3 timeline-tag">${escapeHtml(item.tag)}</span>
+          <span class="caption-3 timeline-tag">${item.tag}</span>
         </div>
       `
       )
       .join("");
   };
 
-  if (CMS_ENDPOINT) {
-    timelineList.innerHTML = Array.from({ length: 3 }, () => `
-      <div class="skeleton-card">
-        <div class="skeleton-line short"></div>
-        <div class="skeleton-line title"></div>
-        <div class="skeleton-line full"></div>
-      </div>
-    `).join("");
-  } else {
-    renderTimelineFn("prelim");
-  }
+  renderTimeline("prelim");
 
   if (roundFilters) {
     roundFilters.addEventListener("click", (e) => {
@@ -435,7 +384,7 @@ if (timelineList) {
       });
       btn.classList.add("active");
       btn.setAttribute("aria-selected", "true");
-      renderTimelineFn(btn.dataset.round);
+      renderTimeline(btn.dataset.round);
     });
   }
 }
@@ -444,15 +393,13 @@ if (timelineList) {
 const newsGrid = document.getElementById("newsGrid");
 const newsFilters = document.getElementById("newsFilters");
 const newsSearch = document.getElementById("newsSearch");
-let renderNewsFn = null;
-
 if (newsGrid) {
   let activeNewsFilter = "all";
   let newsQuery = "";
   const limit = Number(newsGrid.dataset.limit || 0);
 
-  renderNewsFn = () => {
-    let items = activeNewsItems.filter((n) => {
+  const renderNews = () => {
+    let items = NEWS_ITEMS.filter((n) => {
       const matchCat = activeNewsFilter === "all" || n.category === activeNewsFilter;
       const q = newsQuery.trim().toLowerCase();
       const matchQuery = !q || n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q) || n.category.toLowerCase().includes(q);
@@ -469,17 +416,12 @@ if (newsGrid) {
       .map(
         (item) => `
         <article class="news-card">
-          ${
-            item.image
-              ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="news-thumb" loading="lazy" onerror="this.remove()" />`
-              : ""
-          }
           <div class="news-card-meta">
-            <span class="caption-3 pill-cat">${escapeHtml(item.category)}</span>
-            <span class="caption-4 news-date">${escapeHtml(item.date)}</span>
+            <span class="caption-3 pill-cat">${item.category}</span>
+            <span class="caption-4 news-date">${item.date}</span>
           </div>
-          <h4 class="title-2">${escapeHtml(item.title)}</h4>
-          <p class="body-6 news-summary">${escapeHtml(item.summary)}</p>
+          <h4 class="title-2">${item.title}</h4>
+          <p class="body-6 news-summary">${item.summary}</p>
           <button type="button" class="text-action button-sm" data-news-id="${item.id}">
             อ่านรายละเอียดทั้งหมด →
           </button>
@@ -489,22 +431,12 @@ if (newsGrid) {
       .join("");
   };
 
-  if (CMS_ENDPOINT) {
-    newsGrid.innerHTML = Array.from({ length: limit || 3 }, () => `
-      <div class="skeleton-card">
-        <div class="skeleton-line short"></div>
-        <div class="skeleton-line title"></div>
-        <div class="skeleton-line full"></div>
-      </div>
-    `).join("");
-  } else {
-    renderNewsFn();
-  }
+  renderNews();
 
   newsGrid.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-news-id]");
     if (!btn) return;
-    const item = activeNewsItems.find((n) => Number(n.id) === Number(btn.dataset.newsId));
+    const item = NEWS_ITEMS.find((n) => n.id === Number(btn.dataset.newsId));
     if (item) openModal({ badge: item.category, title: item.title, date: item.date, body: item.body });
   });
 
@@ -515,33 +447,16 @@ if (newsGrid) {
       newsFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       activeNewsFilter = btn.dataset.filter;
-      renderNewsFn();
+      renderNews();
     });
   }
 
   if (newsSearch) {
     newsSearch.addEventListener("input", (e) => {
       newsQuery = e.target.value;
-      renderNewsFn();
+      renderNews();
     });
   }
-}
-
-// โหลดข้อมูลล่าสุดจาก Google Sheets CMS (เฉพาะหน้าที่มีข่าวสารหรือกำหนดการ)
-if (CMS_ENDPOINT && (newsGrid || timelineList)) {
-  fetchCmsData().then((cms) => {
-    if (cms && Array.isArray(cms.news) && cms.news.length) {
-      activeNewsItems = cms.news;
-    }
-    if (cms && cms.schedule && (cms.schedule.prelim?.length || cms.schedule.final?.length)) {
-      activeSchedule = {
-        prelim: cms.schedule.prelim?.length ? cms.schedule.prelim : STAR_AWARDS_SCHEDULE.prelim,
-        final: cms.schedule.final?.length ? cms.schedule.final : STAR_AWARDS_SCHEDULE.final,
-      };
-    }
-    if (renderNewsFn) renderNewsFn();
-    if (renderTimelineFn) renderTimelineFn(currentRound);
-  });
 }
 
 // Committee (committee.html with 5 department tabs + search)
@@ -762,8 +677,8 @@ if (feedbackForm) {
     }
 
     try {
-      if (CMS_ENDPOINT) {
-        const res = await fetch(CMS_ENDPOINT, {
+      if (FEEDBACK_ENDPOINT) {
+        const res = await fetch(FEEDBACK_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload),
