@@ -15,74 +15,56 @@
     href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&family=Prompt:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261220-clean" />
-  <script>
-    try {
-      if (localStorage.getItem("mnr_theme") === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
-    } catch {}
-  </script>
+  <link rel="stylesheet" href="styles.css?v=20261220-option-a" />
 </head>
 <body>
-  <a href="#main-content" class="skip-link caption-1">ข้ามไปยังเนื้อหาหลัก</a>
+  <a href="#main-content" class="skip-link">ข้ามไปยังเนื้อหาหลัก</a>
 
-  <header class="nav-shell">
-    <nav class="floating-nav" aria-label="เมนูหลัก">
+  <header class="site-header" id="top">
+    <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="สภานักเรียน โรงเรียนมัธยมนครรังสิต">
-        <img
-          src="assets/council-logo.jpg"
-          alt="ตราสภานักเรียน โรงเรียนมัธยมนครรังสิต"
-          class="brand-logo"
-          width="32"
-          height="32"
-        />
-        <span class="title-4 brand-name">สภานักเรียน ม.น.ร.</span>
+        <img src="assets/council-logo.jpg" alt="ตราสภานักเรียน โรงเรียนมัธยมนครรังสิต" class="brand-logo" width="38" height="38" />
+        <span class="brand-text">
+          <span class="brand-name">สภานักเรียน ม.น.ร.</span>
+          <span class="brand-sub">โรงเรียนมัธยมนครรังสิต</span>
+        </span>
       </a>
 
-      <div class="nav-desktop">
-        <a href="index.html" class="title-4 nav-link">หน้าแรก</a>
-        <a href="events.html" class="title-4 nav-link active" aria-current="page">กิจกรรม</a>
-        <a href="news.html" class="title-4 nav-link">ข่าวสาร</a>
-        <a href="committee.html" class="title-4 nav-link">คณะกรรมการ</a>
-        <a href="feedback.html" class="title-4 nav-link">แจ้งเรื่อง & FAQ</a>
-      </div>
+      <nav class="nav-desktop" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link">หน้าแรก</a>
+        <a href="events.html" class="nav-link active" aria-current="page">กิจกรรม</a>
+        <a href="news.html" class="nav-link">ข่าวสาร</a>
+        <a href="committee.html" class="nav-link">คณะกรรมการ</a>
+        <a href="feedback.html" class="nav-link">แจ้งเรื่อง &amp; FAQ</a>
+      </nav>
 
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="สลับโหมดสว่างหรือมืด" aria-pressed="false">
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-            <path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/>
-          </svg>
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
-            <path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/>
-          </svg>
-        </button>
-        <a href="feedback.html" class="btn btn-primary button-sm nav-cta-desktop">ส่งเรื่องถึงสภา</a>
+        <a href="feedback.html" class="btn btn-primary btn-sm nav-cta-desktop">แจ้งเรื่อง / เสนอแนะ</a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="mobileMenu">
           <span class="toggle-line line-top"></span>
           <span class="toggle-line line-bottom"></span>
         </button>
       </div>
-    </nav>
+    </div>
   </header>
 
   <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
     <div class="mobile-menu-inner">
-      <a href="index.html" class="heading-4 mobile-link">หน้าแรก</a>
-      <a href="events.html" class="heading-4 mobile-link">กิจกรรม</a>
-      <a href="news.html" class="heading-4 mobile-link">ข่าวสาร</a>
-      <a href="committee.html" class="heading-4 mobile-link">คณะกรรมการ</a>
-      <a href="feedback.html" class="heading-4 mobile-link">แจ้งเรื่อง & FAQ</a>
-      <a href="feedback.html" class="btn btn-primary button-md mobile-link mobile-cta">ส่งเรื่องถึงสภานักเรียน</a>
+      <a href="index.html" class="mobile-link">หน้าแรก</a>
+      <a href="events.html" class="mobile-link active" aria-current="page">กิจกรรม</a>
+      <a href="news.html" class="mobile-link">ข่าวสาร</a>
+      <a href="committee.html" class="mobile-link">คณะกรรมการ</a>
+      <a href="feedback.html" class="mobile-link">แจ้งเรื่อง &amp; FAQ</a>
+      <a href="feedback.html" class="btn btn-primary btn-md mobile-cta">แจ้งเรื่อง / เสนอแนะ</a>
     </div>
   </div>
 
   <main id="main-content">
-    <section class="page-hero" id="top">
+    <section class="page-hero">
       <div class="container page-hero-inner">
-        <span class="caption-3 section-kicker">กำหนดการและกิจกรรม</span>
-        <h1 class="heading-2">กำหนดการและกิจกรรมสภานักเรียน</h1>
-        <p class="body-3">
+        <span class="section-kicker">กำหนดการและกิจกรรม</span>
+        <h1 class="page-title">กำหนดการและกิจกรรมสภานักเรียน</h1>
+        <p class="page-desc">
           ติดตามตารางเวลางาน MNR Star Awards ทั้งรอบห้องดำและรอบชิงชนะเลิศ รวมถึงกิจกรรมสำคัญอื่น ๆ ของโรงเรียนมัธยมนครรังสิต
         </p>
       </div>
@@ -92,14 +74,14 @@
       <div class="container">
         <div class="section-head-row">
           <div class="section-intro tight">
-            <span class="caption-3 section-kicker">กิจกรรมไฮไลต์</span>
-            <h2 class="heading-3">MNR Star Awards 2570</h2>
+            <span class="section-kicker">กิจกรรมไฮไลต์</span>
+            <h2 class="section-title">MNR Star Awards 2570</h2>
           </div>
           <div class="filter-group" id="roundFilters" role="tablist" aria-label="เลือกรอบการประกวด">
-            <button class="filter-btn button-sm active" data-round="prelim" type="button" role="tab" aria-selected="true">
+            <button class="filter-btn active" data-round="prelim" type="button" role="tab" aria-selected="true">
               รอบห้องดำ (10 ก.พ. 70)
             </button>
-            <button class="filter-btn button-sm" data-round="final" type="button" role="tab" aria-selected="false">
+            <button class="filter-btn" data-round="final" type="button" role="tab" aria-selected="false">
               รอบ Final (12 ก.พ. 70)
             </button>
           </div>
@@ -111,30 +93,30 @@
       </div>
     </section>
 
-    <section class="section section-elevated reveal" id="other-events">
+    <section class="section section-warm reveal" id="other-events">
       <div class="container">
         <div class="section-intro">
-          <span class="caption-3 section-kicker">ปฏิทินกิจกรรมอื่น ๆ</span>
-          <h2 class="heading-3">กิจกรรมประจำภาคเรียน</h2>
+          <span class="section-kicker">ปฏิทินกิจกรรมอื่น ๆ</span>
+          <h2 class="section-title">กิจกรรมประจำภาคเรียน</h2>
         </div>
 
         <div class="events-secondary-grid">
           <article class="card-flat">
-            <span class="caption-3 pill-cat">ประชุมประจำเดือน</span>
-            <h3 class="title-1">ประชุมตัวแทนห้องเรียนประจำเดือน</h3>
-            <p class="body-6">
+            <span class="pill-cat">ประชุมประจำเดือน</span>
+            <h3>ประชุมตัวแทนห้องเรียนประจำเดือน</h3>
+            <p>
               รับฟังปัญหาและข้อเสนอแนะจากหัวหน้าห้องทุกระดับชั้น ม.1 ถึง ม.6 เพื่อสรุปเป็นวาระเข้าที่ประชุมสภานักเรียน
             </p>
-            <span class="caption-4 news-date">สถานที่: ห้องประชุมสภานักเรียน</span>
+            <span class="news-date">สถานที่: ห้องประชุมสภานักเรียน</span>
           </article>
 
           <article class="card-flat">
-            <span class="caption-3 pill-cat">กิจกรรมชมรม</span>
-            <h3 class="title-1">ตลาดนัดสร้างสรรค์และชมรม</h3>
-            <p class="body-6">
+            <span class="pill-cat">กิจกรรมชมรม</span>
+            <h3>ตลาดนัดสร้างสรรค์และชมรม</h3>
+            <p>
               พื้นที่ออกร้าน แสดงผลงาน และกิจกรรมสร้างสีสันจากชมรมต่าง ๆ ภายในโรงเรียนมัธยมนครรังสิต
             </p>
-            <span class="caption-4 news-date">สถานที่: ลานอเนกประสงค์</span>
+            <span class="news-date">สถานที่: ลานอเนกประสงค์</span>
           </article>
         </div>
       </div>
@@ -143,6 +125,6 @@
 
   <div id="sharedFooter" data-top="#top"></div>
 
-  <script src="app.js?v=20261220-clean"></script>
+  <script src="app.js?v=20261220-option-a"></script>
 </body>
 </html>

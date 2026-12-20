@@ -44,6 +44,17 @@ const NEWS_ITEMS = [
   },
 ];
 
+// รายชื่อครูที่ปรึกษาสภานักเรียน
+const ADVISORS = [
+  {
+    initials: "ท",
+    photo: "assets/members/advisor-01.jpg",
+    name: "นายเทอดพงษ์ เพชรจันทึก",
+    role: "ครูที่ปรึกษาสภานักเรียน",
+    dept: "โรงเรียนมัธยมนครรังสิต",
+  },
+];
+
 // รายชื่อคณะกรรมการสภานักเรียนจริง 30 คน เรียงตามลำดับและตำแหน่งในชีต 1 ถึง 30
 const COMMITTEE = [
   // ประธานและรองประธาน (ลำดับ 1-3)
@@ -134,62 +145,66 @@ const LEGAL_COPY = {
 };
 
 const STORAGE_KEY = "mnr_council_feedback_v2";
-const THEME_KEY = "mnr_theme";
 const FEEDBACK_ENDPOINT = "";
 const IG_URL = "https://www.instagram.com/studentcouncil_mnr/";
 const FB_URL = "https://www.facebook.com/p/%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A0%E0%B8%B2%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99-Mattayomnakhonrangsit-school-100039844001466/";
 
-// Shared Footer + Detail Modal rendered once for all 5 pages
+// Shared Editorial Footer + Detail Modal rendered once for all 5 pages
 const sharedFooterHost = document.getElementById("sharedFooter");
 if (sharedFooterHost) {
   const topHref = sharedFooterHost.dataset.top || "#top";
   sharedFooterHost.innerHTML = `
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand-col">
-        <a href="index.html" class="brand">
-          <img src="assets/council-logo.jpg" alt="ตราสภานักเรียน โรงเรียนมัธยมนครรังสิต" class="brand-logo brand-logo-lg" width="40" height="40" />
-          <span class="title-3 brand-name">สภานักเรียน โรงเรียนมัธยมนครรังสิต</span>
-        </a>
-        <p class="body-6 footer-desc">
-          สีแสดหมายถึงแสงสว่างแห่งความรู้ สีดำหมายถึงความหนักแน่น เข้มแข็ง อดทน และเสียสละเพื่อสังคม
-        </p>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="assets/council-logo.jpg" alt="ตราสภานักเรียน โรงเรียนมัธยมนครรังสิต" class="brand-logo" width="40" height="40" />
+            <span class="brand-text">
+              <span class="brand-name">สภานักเรียน โรงเรียนมัธยมนครรังสิต</span>
+              <span class="brand-sub">สีแสด – สีดำ · ปีการศึกษา 2569</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            สีแสดหมายถึงแสงสว่างแห่งความรู้ สีดำหมายถึงความหนักแน่น เข้มแข็ง อดทน และเสียสละเพื่อสังคม
+          </p>
+        </div>
+        <div>
+          <h3 class="footer-heading">หน้าทั้งหมด</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">หน้าแรก</a></li>
+            <li><a href="events.html">กิจกรรม MNR Star Awards</a></li>
+            <li><a href="news.html">ประกาศและข่าวสาร</a></li>
+            <li><a href="committee.html">คณะกรรมการสภานักเรียน (30 คน)</a></li>
+            <li><a href="feedback.html">แจ้งเรื่อง &amp; คำถามพบบ่อย</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">ช่องทางและนโยบาย</h3>
+          <ul class="footer-links">
+            <li><a href="${IG_URL}" target="_blank" rel="noopener noreferrer">Instagram: @studentcouncil_mnr</a></li>
+            <li><a href="${FB_URL}" target="_blank" rel="noopener noreferrer">Facebook สภานักเรียน ม.น.ร.</a></li>
+            <li><a href="https://www.mnr.ac.th/mainpage" target="_blank" rel="noopener noreferrer">เว็บไซต์โรงเรียนมัธยมนครรังสิต</a></li>
+            <li><button type="button" class="footer-text-btn" data-legal="privacy">นโยบายความเป็นส่วนตัวของกล่องรับเรื่อง</button></li>
+            <li><button type="button" class="footer-text-btn" data-legal="terms">แนวทางการใช้งานและมารยาทการเสนอความเห็น</button></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h3 class="title-4 footer-heading">หน้าทั้งหมด</h3>
-        <ul class="footer-links">
-          <li><a href="index.html" class="body-6">หน้าแรก</a></li>
-          <li><a href="events.html" class="body-6">กิจกรรม MNR Star Awards</a></li>
-          <li><a href="news.html" class="body-6">ประกาศและข่าวสาร</a></li>
-          <li><a href="committee.html" class="body-6">คณะกรรมการสภานักเรียน (30 คน)</a></li>
-          <li><a href="feedback.html" class="body-6">แจ้งเรื่อง & คำถามพบบ่อย</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <span>สภานักเรียน โรงเรียนมัธยมนครรังสิต (MNR Student Council)</span>
+        <a href="${topHref}" class="back-top">กลับขึ้นด้านบน ↑</a>
       </div>
-      <div>
-        <h3 class="title-4 footer-heading">ลิงก์และนโยบาย</h3>
-        <ul class="footer-links">
-          <li><a href="${IG_URL}" target="_blank" rel="noopener noreferrer" class="body-6">Instagram (@studentcouncil_mnr)</a></li>
-          <li><a href="${FB_URL}" target="_blank" rel="noopener noreferrer" class="body-6">Facebook สภานักเรียน ม.น.ร.</a></li>
-          <li><a href="https://www.mnr.ac.th/mainpage" target="_blank" rel="noopener noreferrer" class="body-6">เว็บไซต์โรงเรียนมัธยมนครรังสิต</a></li>
-          <li><button type="button" class="footer-text-btn body-6" data-legal="privacy">นโยบายความเป็นส่วนตัวของกล่องรับเรื่อง</button></li>
-          <li><button type="button" class="footer-text-btn body-6" data-legal="terms">แนวทางการใช้งานและมารยาทการเสนอความเห็น</button></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p class="caption-2">สภานักเรียน โรงเรียนมัธยมนครรังสิต (MNR)</p>
-      <a href="${topHref}" class="caption-2 back-top">กลับขึ้นด้านบน ↑</a>
     </div>
   </footer>
   <div class="modal-backdrop" id="detailModal" hidden>
     <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-top">
-        <span class="caption-3 modal-badge" id="modalBadge"></span>
-        <button type="button" class="modal-close button-sm" id="modalClose" aria-label="ปิดหน้าต่าง">ปิด</button>
+        <span class="modal-badge" id="modalBadge"></span>
+        <button type="button" class="modal-close" id="modalClose" aria-label="ปิดหน้าต่าง">ปิด</button>
       </div>
-      <h3 class="heading-5" id="modalTitle"></h3>
-      <p class="caption-4 modal-date" id="modalDate"></p>
-      <p class="body-3 modal-body" id="modalBody"></p>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-date" id="modalDate"></p>
+      <p class="modal-body" id="modalBody"></p>
     </div>
   </div>`;
 }
@@ -198,30 +213,6 @@ function escapeHtml(text) {
   const div = document.createElement("div");
   div.textContent = text;
   return div.innerHTML;
-}
-
-// Theme Toggle (Light default / Dark)
-const themeToggle = document.getElementById("themeToggle");
-if (themeToggle) {
-  const applyTheme = (theme) => {
-    const isDark = theme === "dark";
-    if (isDark) {
-      document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-    themeToggle.setAttribute("aria-pressed", String(isDark));
-  };
-
-  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
-
-  themeToggle.addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-    try {
-      localStorage.setItem(THEME_KEY, next);
-    } catch {}
-  });
 }
 
 // Mobile Menu Toggle
@@ -259,51 +250,6 @@ if (revealElements.length) {
     { threshold: 0.12 }
   );
   revealElements.forEach((el) => revealObserver.observe(el));
-}
-
-// Tagline Word-by-Word Scroll Reveal (Homepage only)
-const taglineEl = document.getElementById("taglineReveal");
-if (taglineEl) {
-  const rawText = taglineEl.textContent.trim();
-  const segments =
-    typeof Intl !== "undefined" && Intl.Segmenter
-      ? Array.from(new Intl.Segmenter("th", { granularity: "word" }).segment(rawText), (s) => s.segment)
-      : rawText.split(/(\s+)/);
-
-  taglineEl.innerHTML = segments
-    .map((seg) => (seg.trim() ? `<span class="reveal-word">${escapeHtml(seg)}</span>` : seg))
-    .join("");
-
-  const words = Array.from(taglineEl.querySelectorAll(".reveal-word"));
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (reducedMotion) {
-    words.forEach((w) => w.classList.add("lit"));
-  } else {
-    let ticking = false;
-    const updateTagline = () => {
-      ticking = false;
-      const rect = taglineEl.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const progress = Math.min(1, Math.max(0, (vh * 0.78 - rect.top) / (rect.height + vh * 0.25)));
-      const litCount = Math.floor(progress * words.length);
-      words.forEach((word, idx) => {
-        word.classList.toggle("lit", idx < litCount);
-      });
-    };
-
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(updateTagline);
-        }
-      },
-      { passive: true }
-    );
-    updateTagline();
-  }
 }
 
 // Modal handling (shared across all pages)
@@ -360,12 +306,12 @@ if (timelineList) {
       .map(
         (item) => `
         <div class="timeline-row">
-          <span class="mono caption-1 timeline-time">${item.time}</span>
+          <span class="mono timeline-time">${item.time}</span>
           <div>
-            <h3 class="title-2">${item.title}</h3>
-            <p class="body-6 timeline-detail">${item.detail}</p>
+            <h3 class="timeline-title">${item.title}</h3>
+            <p class="timeline-detail">${item.detail}</p>
           </div>
-          <span class="caption-3 timeline-tag">${item.tag}</span>
+          <span class="pill-cat">${item.tag}</span>
         </div>
       `
       )
@@ -389,7 +335,35 @@ if (timelineList) {
   }
 }
 
-// News (index.html with data-limit="3" and news.html with search + filter)
+// Helper: Graphic cover theme by category (drop-in ready for real photos later)
+function getNewsCoverClass(category) {
+  if (category === "ประกาศสำคัญ") return "cover-dark";
+  if (category === "กิจกรรม") return "cover-orange";
+  return "cover-warm";
+}
+
+function renderMemberCard(m, isAdvisor = false) {
+  const media = m.photo
+    ? `<img src="${m.photo}" alt="${escapeHtml(m.name)}" class="avatar-photo" width="280" height="350" loading="lazy" />`
+    : `<div class="avatar-placeholder" aria-hidden="true"><span class="avatar-initial">${m.initials}</span></div>`;
+  const badgeClass = isAdvisor ? "member-dept-pill advisor-pill" : "member-dept-pill";
+  const badgeText = isAdvisor ? "ครูที่ปรึกษา" : m.dept;
+  const metaText = isAdvisor ? m.dept : `ชื่อเล่น ${m.nickname} · ${m.classRoom}`;
+
+  return `
+    <article class="member-card">
+      <div class="member-media">${media}</div>
+      <div class="member-body">
+        <span class="${badgeClass}">${badgeText}</span>
+        <h3 class="member-name">${m.name}</h3>
+        <span class="member-role">${m.role}</span>
+        <span class="member-meta">${metaText}</span>
+      </div>
+    </article>
+  `;
+}
+
+// News (index.html with data-layout="editorial" and news.html with search + filter)
 const newsGrid = document.getElementById("newsGrid");
 const newsFilters = document.getElementById("newsFilters");
 const newsSearch = document.getElementById("newsSearch");
@@ -397,18 +371,75 @@ if (newsGrid) {
   let activeNewsFilter = "all";
   let newsQuery = "";
   const limit = Number(newsGrid.dataset.limit || 0);
+  const isEditorial = newsGrid.dataset.layout === "editorial";
 
   const renderNews = () => {
     let items = NEWS_ITEMS.filter((n) => {
       const matchCat = activeNewsFilter === "all" || n.category === activeNewsFilter;
       const q = newsQuery.trim().toLowerCase();
-      const matchQuery = !q || n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q) || n.category.toLowerCase().includes(q);
+      const matchQuery =
+        !q ||
+        n.title.toLowerCase().includes(q) ||
+        n.summary.toLowerCase().includes(q) ||
+        n.category.toLowerCase().includes(q);
       return matchCat && matchQuery;
     });
     if (limit > 0) items = items.slice(0, limit);
 
     if (!items.length) {
-      newsGrid.innerHTML = `<div class="empty-state body-6">ไม่พบข่าวสารที่ตรงกับคำค้นหา</div>`;
+      newsGrid.innerHTML = `<div class="empty-state">ไม่พบข่าวสารที่ตรงกับคำค้นหา</div>`;
+      return;
+    }
+
+    if (isEditorial) {
+      const [lead, ...rest] = items;
+      const sideHtml = rest
+        .map(
+          (item) => `
+          <article class="news-side-card">
+            <div class="editorial-cover ${getNewsCoverClass(item.category)}" aria-hidden="true">
+              <img src="assets/council-logo.jpg" alt="" class="cover-mark" width="34" height="34" />
+              <span class="cover-big-title">${item.category}</span>
+            </div>
+            <div class="news-side-body">
+              <div class="news-meta">
+                <span class="pill-cat">${item.category}</span>
+                <span class="news-date">${item.date}</span>
+              </div>
+              <h3 class="news-side-title">${item.title}</h3>
+              <p class="news-summary">${item.summary}</p>
+              <button type="button" class="text-action" data-news-id="${item.id}">
+                อ่านรายละเอียด ↗
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      newsGrid.innerHTML = `
+        <article class="news-featured-card">
+          <div class="editorial-cover ${getNewsCoverClass(lead.category)}" aria-hidden="true">
+            <img src="assets/council-logo.jpg" alt="" class="cover-mark" width="34" height="34" />
+            <span class="cover-big-title">${lead.category} · สภานักเรียน ม.น.ร.</span>
+          </div>
+          <div class="news-featured-body">
+            <div class="news-meta">
+              <span class="pill-cat">${lead.category}</span>
+              <span class="news-date">${lead.date}</span>
+            </div>
+            <h3 class="news-featured-title">${lead.title}</h3>
+            <p class="news-summary">${lead.summary}</p>
+            <div class="news-featured-footer">
+              <span>ฝ่ายบริหารสภานักเรียน</span>
+              <button type="button" class="text-action" data-news-id="${lead.id}">
+                อ่านรายละเอียด ↗
+              </button>
+            </div>
+          </div>
+        </article>
+        <div class="news-side-stack">${sideHtml}</div>
+      `;
       return;
     }
 
@@ -416,15 +447,21 @@ if (newsGrid) {
       .map(
         (item) => `
         <article class="news-card">
-          <div class="news-card-meta">
-            <span class="caption-3 pill-cat">${item.category}</span>
-            <span class="caption-4 news-date">${item.date}</span>
+          <div class="editorial-cover ${getNewsCoverClass(item.category)}" aria-hidden="true">
+            <img src="assets/council-logo.jpg" alt="" class="cover-mark" width="34" height="34" />
+            <span class="cover-tag">สภานักเรียน ม.น.ร.</span>
           </div>
-          <h4 class="title-2">${item.title}</h4>
-          <p class="body-6 news-summary">${item.summary}</p>
-          <button type="button" class="text-action button-sm" data-news-id="${item.id}">
-            อ่านรายละเอียดทั้งหมด →
-          </button>
+          <div class="news-card-body">
+            <div class="news-meta">
+              <span class="pill-cat">${item.category}</span>
+              <span class="news-date">${item.date}</span>
+            </div>
+            <h3 class="news-card-title">${item.title}</h3>
+            <p class="news-summary">${item.summary}</p>
+            <button type="button" class="text-action" data-news-id="${item.id}">
+              อ่านรายละเอียดทั้งหมด →
+            </button>
+          </div>
         </article>
       `
       )
@@ -459,7 +496,45 @@ if (newsGrid) {
   }
 }
 
-// Committee (committee.html with 5 department tabs + search)
+// Homepage Committee Preview (switch between 3 President/Vice-President leaders and Advisor teachers)
+const committeePreview = document.getElementById("committeePreview");
+const homeCommitteeTabs = document.getElementById("homeCommitteeTabs");
+if (committeePreview) {
+  const FEATURED_ROLES = [
+    "ประธานนักเรียน",
+    "รองประธานนักเรียนคนที่ 1",
+    "รองประธานนักเรียนคนที่ 2",
+  ];
+  const featuredLeaders = FEATURED_ROLES
+    .map((role) => COMMITTEE.find((m) => m.role === role))
+    .filter(Boolean);
+
+  const renderHomePreview = (view) => {
+    if (view === "advisors") {
+      committeePreview.innerHTML = ADVISORS.map((a) => renderMemberCard(a, true)).join("");
+    } else {
+      committeePreview.innerHTML = featuredLeaders.map((m) => renderMemberCard(m, false)).join("");
+    }
+  };
+
+  renderHomePreview("leaders");
+
+  if (homeCommitteeTabs) {
+    homeCommitteeTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      homeCommitteeTabs.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderHomePreview(btn.dataset.view);
+    });
+  }
+}
+
+// Committee (committee.html with 7 department tabs + search)
 const committeeGrid = document.getElementById("committeeGrid");
 const committeeFilters = document.getElementById("committeeFilters");
 const committeeSearch = document.getElementById("committeeSearch");
@@ -469,41 +544,40 @@ if (committeeGrid) {
 
   const renderCommittee = () => {
     const q = memberQuery.trim().toLowerCase();
-    const list = COMMITTEE.filter((m) => {
-      const matchQuery =
-        !q ||
-        m.name.toLowerCase().includes(q) ||
-        m.nickname.toLowerCase().includes(q) ||
-        m.classRoom.toLowerCase().includes(q) ||
-        m.role.toLowerCase().includes(q) ||
-        m.dept.toLowerCase().includes(q);
-      // When typing a search query, search across all 30 members
-      if (q) return matchQuery;
-      return activeDept === "all" || m.dept === activeDept;
-    });
+    let html = "";
 
-    if (!list.length) {
-      committeeGrid.innerHTML = `<div class="empty-state body-6">ไม่พบรายชื่อที่ตรงกับคำค้นหา</div>`;
+    if (q) {
+      const advisorHits = ADVISORS.filter(
+        (a) =>
+          a.name.toLowerCase().includes(q) ||
+          a.role.toLowerCase().includes(q) ||
+          a.dept.toLowerCase().includes(q) ||
+          "ครูที่ปรึกษา".includes(q)
+      );
+      const studentHits = COMMITTEE.filter(
+        (m) =>
+          m.name.toLowerCase().includes(q) ||
+          m.nickname.toLowerCase().includes(q) ||
+          m.classRoom.toLowerCase().includes(q) ||
+          m.role.toLowerCase().includes(q) ||
+          m.dept.toLowerCase().includes(q)
+      );
+      html =
+        advisorHits.map((a) => renderMemberCard(a, true)).join("") +
+        studentHits.map((m) => renderMemberCard(m, false)).join("");
+    } else if (activeDept === "ครูที่ปรึกษา") {
+      html = ADVISORS.map((a) => renderMemberCard(a, true)).join("");
+    } else {
+      const list = COMMITTEE.filter((m) => activeDept === "all" || m.dept === activeDept);
+      html = list.map((m) => renderMemberCard(m, false)).join("");
+    }
+
+    if (!html) {
+      committeeGrid.innerHTML = `<div class="empty-state">ไม่พบรายชื่อที่ตรงกับคำค้นหา</div>`;
       return;
     }
 
-    committeeGrid.innerHTML = list
-      .map(
-        (m) => `
-        <article class="member-card">
-          ${
-            m.photo
-              ? `<img src="${m.photo}" alt="${escapeHtml(m.name)}" class="avatar-photo" width="64" height="64" loading="lazy" />`
-              : `<div class="avatar-circle title-2" aria-hidden="true">${m.initials}</div>`
-          }
-          <h3 class="title-3">${m.name}</h3>
-          <span class="caption-3 member-role">${m.role}</span>
-          <span class="caption-4 member-meta">ชื่อเล่น ${m.nickname} · ${m.classRoom}</span>
-          <span class="caption-4 member-dept">${m.dept}</span>
-        </article>
-      `
-      )
-      .join("");
+    committeeGrid.innerHTML = html;
   };
 
   renderCommittee();
@@ -539,13 +613,13 @@ if (faqList) {
   faqList.innerHTML = FAQ_ITEMS.map(
     (item, idx) => `
     <div class="faq-item">
-      <button type="button" class="faq-trigger title-3" aria-expanded="false" data-faq="${idx}">
+      <button type="button" class="faq-trigger" aria-expanded="false" data-faq="${idx}">
         <span>${item.q}</span>
         <svg class="faq-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
           <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/>
         </svg>
       </button>
-      <div class="faq-answer body-6" hidden>${item.a}</div>
+      <div class="faq-answer" hidden>${item.a}</div>
     </div>
   `
   ).join("");
@@ -588,7 +662,7 @@ if (feedbackForm) {
     recentCount.textContent = `${list.length} รายการ`;
     if (!list.length) {
       recentContent.innerHTML = `
-        <div class="empty-state body-6">
+        <div class="empty-state">
           ยังไม่มีรายการที่คุณส่งไว้ในเครื่องนี้ กรอกแบบฟอร์มด้านข้างเพื่อรับรหัสติดตามเรื่องแรกของคุณ
         </div>
       `;
@@ -602,8 +676,8 @@ if (feedbackForm) {
           .map(
             (item) => `
             <li>
-              <span class="body-6">${escapeHtml(item.subject)}</span>
-              <span class="mono caption-4 ticket-code">${item.ticket}</span>
+              <span>${escapeHtml(item.subject)}</span>
+              <span class="mono ticket-code">${item.ticket}</span>
             </li>
           `
           )
