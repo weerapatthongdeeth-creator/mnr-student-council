@@ -129,6 +129,65 @@ const LEGAL_COPY = {
 
 const STORAGE_KEY = "mnr_council_feedback_v2";
 const THEME_KEY = "mnr_theme";
+// วาง URL เว็บแอปจาก google-apps-script.gs เพื่อส่งเรื่องเข้า Google Sheets จริง
+const FEEDBACK_ENDPOINT = "";
+const IG_URL = "https://www.instagram.com/studentcouncil_mnr/";
+const FB_URL = "https://www.facebook.com/p/%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A0%E0%B8%B2%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99-Mattayomnakhonrangsit-school-100039844001466/";
+
+// Shared Footer + Detail Modal rendered once for all 5 pages
+const sharedFooterHost = document.getElementById("sharedFooter");
+if (sharedFooterHost) {
+  const topHref = sharedFooterHost.dataset.top || "#top";
+  sharedFooterHost.innerHTML = `
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="index.html" class="brand">
+          <img src="assets/council-logo.jpg" alt="ตราสภานักเรียน โรงเรียนมัธยมนครรังสิต" class="brand-logo brand-logo-lg" width="40" height="40" />
+          <span class="title-3 brand-name">สภานักเรียน โรงเรียนมัธยมนครรังสิต</span>
+        </a>
+        <p class="body-6 footer-desc">
+          สีแสดหมายถึงแสงสว่างแห่งความรู้ สีดำหมายถึงความหนักแน่น เข้มแข็ง อดทน และเสียสละเพื่อสังคม
+        </p>
+      </div>
+      <div>
+        <h3 class="title-4 footer-heading">หน้าทั้งหมด</h3>
+        <ul class="footer-links">
+          <li><a href="index.html" class="body-6">หน้าแรก</a></li>
+          <li><a href="events.html" class="body-6">กิจกรรม MNR Star Awards</a></li>
+          <li><a href="news.html" class="body-6">ประกาศและข่าวสาร</a></li>
+          <li><a href="committee.html" class="body-6">คณะกรรมการสภานักเรียน (30 คน)</a></li>
+          <li><a href="feedback.html" class="body-6">แจ้งเรื่อง & คำถามพบบ่อย</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="title-4 footer-heading">ลิงก์และนโยบาย</h3>
+        <ul class="footer-links">
+          <li><a href="${IG_URL}" target="_blank" rel="noopener noreferrer" class="body-6">Instagram (@studentcouncil_mnr)</a></li>
+          <li><a href="${FB_URL}" target="_blank" rel="noopener noreferrer" class="body-6">Facebook สภานักเรียน ม.น.ร.</a></li>
+          <li><a href="https://www.mnr.ac.th/mainpage" target="_blank" rel="noopener noreferrer" class="body-6">เว็บไซต์โรงเรียนมัธยมนครรังสิต</a></li>
+          <li><button type="button" class="footer-text-btn body-6" data-legal="privacy">นโยบายความเป็นส่วนตัวของกล่องรับเรื่อง</button></li>
+          <li><button type="button" class="footer-text-btn body-6" data-legal="terms">แนวทางการใช้งานและมารยาทการเสนอความเห็น</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p class="caption-2">สภานักเรียน โรงเรียนมัธยมนครรังสิต (MNR)</p>
+      <a href="${topHref}" class="caption-2 back-top">กลับขึ้นด้านบน ↑</a>
+    </div>
+  </footer>
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top">
+        <span class="caption-3 modal-badge" id="modalBadge"></span>
+        <button type="button" class="modal-close button-sm" id="modalClose" aria-label="ปิดหน้าต่าง">ปิด</button>
+      </div>
+      <h3 class="heading-5" id="modalTitle"></h3>
+      <p class="caption-4 modal-date" id="modalDate"></p>
+      <p class="body-3 modal-body" id="modalBody"></p>
+    </div>
+  </div>`;
+}
 
 function escapeHtml(text) {
   const div = document.createElement("div");
@@ -451,6 +510,8 @@ if (committeeGrid) {
       btn.classList.add("active");
       btn.setAttribute("aria-selected", "true");
       activeDept = btn.dataset.dept;
+      memberQuery = "";
+      if (committeeSearch) committeeSearch.value = "";
       renderCommittee();
     });
   }
@@ -551,7 +612,7 @@ if (feedbackForm) {
 
   renderSubmissions();
 
-  feedbackForm.addEventListener("submit", (e) => {
+  feedbackForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     formStatus.hidden = true;
 
@@ -586,26 +647,69 @@ if (feedbackForm) {
 
     if (!valid) return;
 
-    const list = loadSubmissions();
-    const ticket = `MNR 2569 ${String(list.length + 1).padStart(3, "0")}`;
-
-    list.unshift({
-      ticket,
+    const submitBtn = feedbackForm.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn ? submitBtn.textContent : "";
+    const payload = {
       category,
       grade,
       subject,
       message,
       contact: isAnon ? "ไม่ระบุตัวตน" : contact || "ไม่ระบุ",
       createdAt: new Date().toISOString(),
-    });
+    };
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-    feedbackForm.reset();
-    anonymousCheckbox.checked = true;
-    contactGroup.hidden = true;
-    renderSubmissions();
+    const list = loadSubmissions();
+    let ticket = `MNR 2569 ${String(list.length + 1).padStart(3, "0")}`;
+    let sentRemote = false;
 
-    formStatus.textContent = `บันทึกเรื่องเรียบร้อยแล้ว รหัสติดตามของคุณคือ ${ticket}`;
-    formStatus.hidden = false;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "กำลังส่งเรื่อง...";
+    }
+
+    try {
+      if (FEEDBACK_ENDPOINT) {
+        const res = await fetch(FEEDBACK_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("ส่งไม่สำเร็จ");
+        const result = await res.json().catch(() => ({}));
+        if (result && result.ok === false) throw new Error(result.error || "ส่งไม่สำเร็จ");
+        if (result && result.ticket) ticket = result.ticket;
+        sentRemote = true;
+      }
+
+      list.unshift({ ...payload, ticket });
+      let savedLocal = true;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch {
+        savedLocal = false;
+      }
+
+      feedbackForm.reset();
+      anonymousCheckbox.checked = true;
+      contactGroup.hidden = true;
+      renderSubmissions();
+
+      if (sentRemote) {
+        formStatus.textContent = `ส่งเรื่องถึงสภานักเรียนเรียบร้อยแล้ว รหัสติดตามของคุณคือ ${ticket}`;
+      } else if (savedLocal) {
+        formStatus.textContent = `บันทึกในเครื่องแล้ว (โหมดทดสอบ ยังไม่ได้เชื่อม Google Sheets) รหัสอ้างอิง ${ticket}`;
+      } else {
+        formStatus.textContent = "เบราว์เซอร์นี้ไม่อนุญาตให้บันทึกประวัติในเครื่อง กรุณาลองใหม่อีกครั้งเมื่อเชื่อมระบบหลังบ้านแล้ว";
+      }
+      formStatus.hidden = false;
+    } catch {
+      formStatus.textContent = "ส่งเรื่องไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองกดส่งอีกครั้ง";
+      formStatus.hidden = false;
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    }
   });
 }

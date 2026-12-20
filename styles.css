@@ -17,10 +17,6 @@
   --orange-soft: #fdece8;
   --accent-text: #b83e20;
 
-  /* Brand mark: Black + Orange */
-  --brand-mark-bg: #111111;
-  --brand-mark-color: #f97316;
-
   /* Text & borders */
   --text-primary: #111111;
   --text-secondary: #52525b;
@@ -80,9 +76,6 @@
   --orange-hover: #ef6c4d;
   --orange-soft: rgba(220, 83, 50, 0.18);
   --accent-text: #ef6c4d;
-
-  --brand-mark-bg: #ea580c;
-  --brand-mark-color: #ffffff;
 
   --text-primary: #ffffff;
   --text-secondary: #a1a1aa;
@@ -259,59 +252,6 @@ textarea {
   background: #ffffff;
   border: 1px solid var(--border-subtle);
   flex-shrink: 0;
-}
-
-.showcase-photo {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: var(--r-lg);
-  display: block;
-  border: 1px solid var(--border-subtle);
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-300);
-}
-
-.gallery-card {
-  background: var(--bg-2);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--r-2xl);
-  padding: var(--sp-100);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-100);
-}
-
-.gallery-img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: var(--r-lg);
-  display: block;
-}
-
-.news-thumb {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: var(--r-lg);
-  display: block;
-  border: 1px solid var(--border-subtle);
-}
-
-/* Nested radius: outer 16px - gap 8px = 8px (B3) */
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--sp-50) var(--sp-75);
-  background: var(--brand-mark-bg);
-  color: var(--brand-mark-color);
-  border-radius: var(--r-lg);
 }
 
 .brand-name {
@@ -1090,19 +1030,6 @@ textarea {
   gap: var(--sp-300);
 }
 
-@media (max-width: 768px) {
-  .events-secondary-grid,
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-  .search-bar {
-    max-width: 100%;
-  }
-  .cta-banner {
-    padding: var(--sp-300);
-  }
-}
-
 /* 7. FAQ Accordion */
 .faq-container {
   max-width: 800px;
@@ -1517,8 +1444,17 @@ textarea {
 
   .form-row,
   .committee-grid,
-  .schedule-mini-grid {
+  .schedule-mini-grid,
+  .events-secondary-grid {
     grid-template-columns: 1fr;
+  }
+
+  .search-bar {
+    max-width: 100%;
+  }
+
+  .cta-banner {
+    padding: var(--sp-300);
   }
 
   .feedback-form {
