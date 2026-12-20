@@ -881,8 +881,8 @@ textarea {
 }
 
 .avatar-circle {
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 64px;
   border-radius: var(--r-full);
   background: var(--bg-3);
   border: 1px solid var(--border-strong);
@@ -890,6 +890,18 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-bottom: var(--sp-75);
+}
+
+.avatar-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-full);
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-3);
+  display: block;
   margin-bottom: var(--sp-75);
 }
 

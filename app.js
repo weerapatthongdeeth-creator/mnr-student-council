@@ -47,44 +47,44 @@ const NEWS_ITEMS = [
 // รายชื่อคณะกรรมการสภานักเรียนจริง 30 คน แบ่งตาม 5 ฝ่ายงาน
 const COMMITTEE = [
   // ฝ่ายบริหาร (5)
-  { initials: "น", name: "นายธนต เรืองพงษ์สาร", nickname: "นอร์ท", classRoom: "ม.5/1", role: "ประธานนักเรียน", dept: "ฝ่ายบริหาร" },
-  { initials: "น", name: "นายธนัต เรืองพงษ์สาร", nickname: "นาย", classRoom: "ม.5/4", role: "รองประธานนักเรียนคนที่ 1", dept: "ฝ่ายบริหาร" },
-  { initials: "ฟ", name: "นางสาวเบญจพร เรืองสว่าง", nickname: "เฟริน", classRoom: "ม.5/1", role: "รองประธานนักเรียนคนที่ 2", dept: "ฝ่ายบริหาร" },
+  { initials: "น", photo: "assets/members/01.jpg", name: "นายธนต เรืองพงษ์สาร", nickname: "นอร์ท", classRoom: "ม.5/1", role: "ประธานนักเรียน", dept: "ฝ่ายบริหาร" },
+  { initials: "น", photo: "assets/members/02.jpg", name: "นายธนัต เรืองพงษ์สาร", nickname: "นาย", classRoom: "ม.5/4", role: "รองประธานนักเรียนคนที่ 1", dept: "ฝ่ายบริหาร" },
+  { initials: "ฟ", photo: "assets/members/03.jpg", name: "นางสาวเบญจพร เรืองสว่าง", nickname: "เฟริน", classRoom: "ม.5/1", role: "รองประธานนักเรียนคนที่ 2", dept: "ฝ่ายบริหาร" },
   { initials: "ส", name: "นายสุกฤษฎิ์ แดงเจริญ", nickname: "สกาย", classRoom: "ม.5/1", role: "เลขานุการ", dept: "ฝ่ายบริหาร" },
-  { initials: "ต", name: "นางสาวมานิตา ฮวบศรี", nickname: "แตงโม", classRoom: "ม.5/1", role: "ผู้ช่วยเลขานุการ", dept: "ฝ่ายบริหาร" },
+  { initials: "ต", photo: "assets/members/30.jpg", name: "นางสาวมานิตา ฮวบศรี", nickname: "แตงโม", classRoom: "ม.5/1", role: "ผู้ช่วยเลขานุการ", dept: "ฝ่ายบริหาร" },
 
   // ฝ่ายวิชาการ (3)
-  { initials: "บ", name: "นายศุภกฤต หารคำ", nickname: "โบ๊ท", classRoom: "ม.5/2", role: "หัวหน้าฝ่ายวิชาการ", dept: "ฝ่ายวิชาการ" },
+  { initials: "บ", photo: "assets/members/04.jpg", name: "นายศุภกฤต หารคำ", nickname: "โบ๊ท", classRoom: "ม.5/2", role: "หัวหน้าฝ่ายวิชาการ", dept: "ฝ่ายวิชาการ" },
   { initials: "อ", name: "นางสาวณีรภัทร์ แก้วพรหม", nickname: "ออม", classRoom: "ม.5/3", role: "งานวิชาการ", dept: "ฝ่ายวิชาการ" },
-  { initials: "น", name: "นางสาวอาริษา สังข์สูงเนิน", nickname: "น้ำ", classRoom: "ม.5/1", role: "งานประเมินผล", dept: "ฝ่ายวิชาการ" },
+  { initials: "น", photo: "assets/members/06.jpg", name: "นางสาวอาริษา สังข์สูงเนิน", nickname: "น้ำ", classRoom: "ม.5/1", role: "งานประเมินผล", dept: "ฝ่ายวิชาการ" },
 
   // ฝ่ายบริหารกิจการ (9)
-  { initials: "อ", name: "นายวีรภัทร์ ทองดี", nickname: "โอ๊ต", classRoom: "ม.5/1", role: "หัวหน้าฝ่ายบริหารกิจการ", dept: "ฝ่ายบริหารกิจการ" },
-  { initials: "อ", name: "นายนนทิวรรธน์ พงษ์พานิช", nickname: "อั้ม", classRoom: "ม.5/4", role: "หัวหน้าสารวัตรนักเรียน", dept: "ฝ่ายบริหารกิจการ" },
-  { initials: "บ", name: "นายฐิติพงศ์ พิมพ์เงิน", nickname: "บาส", classRoom: "ม.5/1", role: "สารวัตรนักเรียน", dept: "ฝ่ายบริหารกิจการ" },
-  { initials: "ต", name: "นายภควัต พูลสวัสดิ์", nickname: "โต้", classRoom: "ม.5/1", role: "สารวัตรนักเรียน", dept: "ฝ่ายบริหารกิจการ" },
-  { initials: "ป", name: "นายณัฐวุฒิ นาคสนธิ์", nickname: "เปา", classRoom: "ม.5/4", role: "สารวัตรนักเรียน", dept: "ฝ่ายบริหารกิจการ" },
-  { initials: "ป", name: "นางสาวอริศรา สวัสดิภาพ", nickname: "ปอย", classRoom: "ม.5/1", role: "หัวหน้านันทนาการและกีฬา", dept: "ฝ่ายบริหารกิจการ" },
-  { initials: "ห", name: "นางสาวศดานันท์ กรองทอง", nickname: "ไหม", classRoom: "ม.5/4", role: "นันทนาการและกีฬา", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "อ", photo: "assets/members/07.jpg", name: "นายวีรภัทร์ ทองดี", nickname: "โอ๊ต", classRoom: "ม.5/1", role: "หัวหน้าฝ่ายบริหารกิจการ", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "อ", photo: "assets/members/08.jpg", name: "นายนนทิวรรธน์ พงษ์พานิช", nickname: "อั้ม", classRoom: "ม.5/4", role: "หัวหน้าสารวัตรนักเรียน", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "บ", photo: "assets/members/09.jpg", name: "นายฐิติพงศ์ พิมพ์เงิน", nickname: "บาส", classRoom: "ม.5/1", role: "สารวัตรนักเรียน", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "ต", photo: "assets/members/10.jpg", name: "นายภควัต พูลสวัสดิ์", nickname: "โต้", classRoom: "ม.5/1", role: "สารวัตรนักเรียน", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "ป", photo: "assets/members/11.jpg", name: "นายณัฐวุฒิ นาคสนธิ์", nickname: "เปา", classRoom: "ม.5/4", role: "สารวัตรนักเรียน", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "ป", photo: "assets/members/12.jpg", name: "นางสาวอริศรา สวัสดิภาพ", nickname: "ปอย", classRoom: "ม.5/1", role: "หัวหน้านันทนาการและกีฬา", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "ห", photo: "assets/members/13.jpg", name: "นางสาวศดานันท์ กรองทอง", nickname: "ไหม", classRoom: "ม.5/4", role: "นันทนาการและกีฬา", dept: "ฝ่ายบริหารกิจการ" },
   { initials: "อ", name: "นางสาวนภัส อนันทสุข", nickname: "แอร์", classRoom: "ม.5/3", role: "นันทนาการและกีฬา", dept: "ฝ่ายบริหารกิจการ" },
   { initials: "พ", name: "นางสาวเพ็ญประภา คูณแก้ว", nickname: "พลอย", classRoom: "ม.5/3", role: "นันทนาการและกีฬา", dept: "ฝ่ายบริหารกิจการ" },
 
   // ฝ่ายบริหารงบประมาณ (3)
-  { initials: "ก", name: "นางสาววีรินทร์ หากระสังข์", nickname: "กวาง", classRoom: "ม.5/1", role: "หัวหน้าบริหารงบประมาณ", dept: "ฝ่ายบริหารงบประมาณ" },
-  { initials: "ต", name: "นางสาวปัทมาพร อุ่นปวง", nickname: "ตูน", classRoom: "ม.5/1", role: "งานงบประมาณ (เหรัญญิก)", dept: "ฝ่ายบริหารงบประมาณ" },
-  { initials: "ต", name: "นายวงศกร สอนเฒ่า", nickname: "เติ้ล", classRoom: "ม.5/4", role: "งานพัสดุครุภัณฑ์", dept: "ฝ่ายบริหารงบประมาณ" },
+  { initials: "ก", photo: "assets/members/16.jpg", name: "นางสาววีรินทร์ หากระสังข์", nickname: "กวาง", classRoom: "ม.5/1", role: "หัวหน้าบริหารงบประมาณ", dept: "ฝ่ายบริหารงบประมาณ" },
+  { initials: "ต", photo: "assets/members/17.jpg", name: "นางสาวปัทมาพร อุ่นปวง", nickname: "ตูน", classRoom: "ม.5/1", role: "งานงบประมาณ (เหรัญญิก)", dept: "ฝ่ายบริหารงบประมาณ" },
+  { initials: "ต", photo: "assets/members/18.jpg", name: "นายวงศกร สอนเฒ่า", nickname: "เติ้ล", classRoom: "ม.5/4", role: "งานพัสดุครุภัณฑ์", dept: "ฝ่ายบริหารงบประมาณ" },
 
   // ฝ่ายบริหารงานทั่วไป (10)
-  { initials: "ห", name: "นางสาวกฤษติยาภรณ์ วันดี", nickname: "หยก", classRoom: "ม.5/1", role: "หัวหน้าฝ่ายบริหารงานทั่วไป", dept: "ฝ่ายบริหารงานทั่วไป" },
-  { initials: "ข", name: "นางสาวทิพนภา ดาวแก้ว", nickname: "ข้าว", classRoom: "ม.5/4", role: "ประชาสัมพันธ์", dept: "ฝ่ายบริหารงานทั่วไป" },
-  { initials: "บ", name: "นางสาวลภัสรดา แก่นไทยศรีตระกูล", nickname: "โบว์", classRoom: "ม.5/1", role: "ประชาสัมพันธ์", dept: "ฝ่ายบริหารงานทั่วไป" },
-  { initials: "ก", name: "นายธนชัย สืบศรี", nickname: "เก้อ", classRoom: "ม.5/1", role: "ปฏิคม", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "ห", photo: "assets/members/19.jpg", name: "นางสาวกฤษติยาภรณ์ วันดี", nickname: "หยก", classRoom: "ม.5/1", role: "หัวหน้าฝ่ายบริหารงานทั่วไป", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "ข", photo: "assets/members/20.jpg", name: "นางสาวทิพนภา ดาวแก้ว", nickname: "ข้าว", classRoom: "ม.5/4", role: "ประชาสัมพันธ์", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "บ", photo: "assets/members/21.jpg", name: "นางสาวลภัสรดา แก่นไทยศรีตระกูล", nickname: "โบว์", classRoom: "ม.5/1", role: "ประชาสัมพันธ์", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "ก", photo: "assets/members/22.jpg", name: "นายธนชัย สืบศรี", nickname: "เก้อ", classRoom: "ม.5/1", role: "ปฏิคม", dept: "ฝ่ายบริหารงานทั่วไป" },
   { initials: "จ", name: "นางสาวพิชามญชุ์ คชะ", nickname: "เจล", classRoom: "ม.5/3", role: "ปฏิคม", dept: "ฝ่ายบริหารงานทั่วไป" },
-  { initials: "บ", name: "นายชยางกูร บรรดาสิทธิ์", nickname: "เบส", classRoom: "ม.5/1", role: "อาคารสถานที่และสิ่งแวดล้อม", dept: "ฝ่ายบริหารงานทั่วไป" },
-  { initials: "บ", name: "นายปภังกร ศรีบัวเหม", nickname: "ไบร์ท", classRoom: "ม.5/1", role: "อาคารสถานที่และสิ่งแวดล้อม", dept: "ฝ่ายบริหารงานทั่วไป" },
-  { initials: "ป", name: "นายธนภัทร จันทร์เล็ก", nickname: "ปอน", classRoom: "ม.5/2", role: "โสตทัศนูปกรณ์", dept: "ฝ่ายบริหารงานทั่วไป" },
-  { initials: "ม", name: "นายวราวุธ อิ่มเอิบ", nickname: "เมียร์", classRoom: "ม.5/1", role: "โสตทัศนูปกรณ์", dept: "ฝ่ายบริหารงานทั่วไป" },
-  { initials: "ซ", name: "นายธนวัสตร์ พงษ์ศิริปรีดา", nickname: "ซูกัส", classRoom: "ม.5/4", role: "โสตทัศนูปกรณ์", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "บ", photo: "assets/members/24.jpg", name: "นายชยางกูร บรรดาสิทธิ์", nickname: "เบส", classRoom: "ม.5/1", role: "อาคารสถานที่และสิ่งแวดล้อม", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "บ", photo: "assets/members/25.jpg", name: "นายปภังกร ศรีบัวเหม", nickname: "ไบร์ท", classRoom: "ม.5/1", role: "อาคารสถานที่และสิ่งแวดล้อม", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "ป", photo: "assets/members/26.jpg", name: "นายธนภัทร จันทร์เล็ก", nickname: "ปอน", classRoom: "ม.5/2", role: "โสตทัศนูปกรณ์", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "ม", photo: "assets/members/27.jpg", name: "นายวราวุธ อิ่มเอิบ", nickname: "เมียร์", classRoom: "ม.5/1", role: "โสตทัศนูปกรณ์", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "ซ", photo: "assets/members/28.jpg", name: "นายธนวัสตร์ พงษ์ศิริปรีดา", nickname: "ซูกัส", classRoom: "ม.5/4", role: "โสตทัศนูปกรณ์", dept: "ฝ่ายบริหารงานทั่วไป" },
 ];
 
 const FAQ_ITEMS = [
@@ -486,7 +486,11 @@ if (committeeGrid) {
       .map(
         (m) => `
         <article class="member-card">
-          <div class="avatar-circle title-2" aria-hidden="true">${m.initials}</div>
+          ${
+            m.photo
+              ? `<img src="${m.photo}" alt="${escapeHtml(m.name)}" class="avatar-photo" width="64" height="64" loading="lazy" />`
+              : `<div class="avatar-circle title-2" aria-hidden="true">${m.initials}</div>`
+          }
           <h3 class="title-3">${m.name}</h3>
           <span class="caption-3 member-role">${m.role}</span>
           <span class="caption-4 member-meta">ชื่อเล่น ${m.nickname} · ${m.classRoom}</span>
