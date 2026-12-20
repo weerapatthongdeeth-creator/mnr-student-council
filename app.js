@@ -1,0 +1,611 @@
+// ข้อมูลกิจกรรม MNR Star Awards (อ้างอิงกำหนดการจากผังงาน)
+const STAR_AWARDS_SCHEDULE = {
+  prelim: [
+    { time: "15.00 ถึง 15.10 น.", title: "ลงทะเบียนผู้เข้าประกวด", detail: "รายงานตัวและรับหมายเลขประจำตัวก่อนเริ่มการแข่งขัน", tag: "รอบห้องดำ" },
+    { time: "15.10 ถึง 15.30 น.", title: "พิธีเปิด โชว์ และแนะนำตัว", detail: "เปิดงานรอบห้องดำพร้อมการแสดงและแนะนำผู้เข้าประกวดทุกคน", tag: "รอบห้องดำ" },
+    { time: "15.30 ถึง 16.00 น.", title: "รอบตอบคำถาม", detail: "แสดงทัศนคติและไหวพริบต่อหน้าคณะกรรมการตัดสิน", tag: "รอบห้องดำ" },
+    { time: "16.00 ถึง 16.15 น.", title: "โชว์สุดท้าย", detail: "การแสดงปิดท้ายจากผู้เข้าประกวดก่อนรวมคะแนน", tag: "รอบห้องดำ" },
+    { time: "16.15 ถึง 16.30 น.", title: "รวมคะแนนและสรุปผล", detail: "คณะกรรมการรวมคะแนนคัดเลือกสู่รอบชิงชนะเลิศ", tag: "รอบห้องดำ" },
+  ],
+  final: [
+    { time: "06.00 ถึง 07.30 น.", title: "ลงทะเบียนและเตรียมความพร้อม", detail: "เช็กชื่อผู้เข้าประกวด ทีมงาน และตรวจสอบอุปกรณ์บนเวที", tag: "รอบ Final" },
+    { time: "07.30 ถึง 09.00 น.", title: "พิธีการและรายงานตัว", detail: "พิธีเปิดงานอย่างเป็นทางการและรายงานตัวผู้เข้าประกวดรอบสุดท้าย", tag: "รอบ Final" },
+    { time: "09.00 ถึง 10.00 น.", title: "รอบชุดนักเรียน", detail: "การเดินแบบและนำเสนออัตลักษณ์ในชุดนักเรียนโรงเรียนมัธยมนครรังสิต", tag: "รอบ Final" },
+    { time: "10.00 ถึง 11.00 น.", title: "แข่งขันสแตนด์เชียร์", detail: "ช่วงเชียร์สร้างสีสันและพลังสามัคคีจากนักเรียนทุกระดับชั้น", tag: "รอบ Final" },
+    { time: "11.00 ถึง 12.00 น.", title: "รอบชุด Sport", detail: "เดินแบบและแสดงบุคลิกภาพในชุดกีฬา", tag: "รอบ Final" },
+    { time: "14.00 ถึง 14.30 น.", title: "ประกาศผลและมอบรางวัล", detail: "พิธีมอบถ้วยรางวัล สายสะพาย มงกุฎ และเกียรติบัตรแก่ผู้ชนะ", tag: "รอบ Final" },
+  ],
+};
+
+const NEWS_ITEMS = [
+  {
+    id: 1,
+    category: "ประกาศสำคัญ",
+    date: "19 ธ.ค. 2569",
+    title: "กำหนดการกิจกรรม MNR Star Awards รอบห้องดำและรอบชิงชนะเลิศ",
+    summary: "ตรวจสอบช่วงเวลาลงทะเบียน รอบชุดนักเรียน รอบชุด Sport และการประกาศผลรางวัลได้ครบในหน้านี้",
+    body: "สภานักเรียนโรงเรียนมัธยมนครรังสิตแจ้งกำหนดการเบื้องต้นสำหรับกิจกรรม MNR Star Awards\n\nรอบห้องดำจัดขึ้นวันที่ 10 กุมภาพันธ์ 2570 เวลา 15.10 ถึง 16.30 น. และรอบ Final จัดขึ้นวันที่ 12 กุมภาพันธ์ 2570 ตั้งแต่เวลา 06.00 ถึง 14.30 น.\n\nนักเรียนสามารถติดตามรายละเอียดการโหวต Popular Vote ผ่านช่องทางประชาสัมพันธ์ของสภานักเรียนได้เร็ว ๆ นี้",
+  },
+  {
+    id: 2,
+    category: "กิจกรรม",
+    date: "14 ธ.ค. 2569",
+    title: "เปิดรับข้อเสนอไอเดียกิจกรรมจากนักเรียนทุกระดับชั้น",
+    summary: "มีโครงการหรือกิจกรรมที่อยากให้เกิดขึ้นในโรงเรียน ส่งรายละเอียดผ่านกล่องรับฟังความคิดเห็นได้ตลอดเวลา",
+    body: "สภานักเรียนเปิดรับแนวคิดกิจกรรมสร้างสรรค์จากนักเรียนชั้น ม.1 ถึง ม.6 ทั้งด้านวิชาการ กีฬา ดนตรี และจิตอาสา เพื่อนำเข้าพิจารณาในวาระการประชุมคณะกรรมการสภานักเรียนรอบถัดไป",
+  },
+  {
+    id: 3,
+    category: "สวัสดิการ",
+    date: "8 ธ.ค. 2569",
+    title: "ช่องทางแจ้งซ่อมและเสนอปรับปรุงพื้นที่ส่วนกลางในโรงเรียน",
+    summary: "พบจุดชำรุด แสงสว่างไม่เพียงพอ หรืออุปกรณ์ส่วนกลางเสียหาย สามารถแจ้งพร้อมระบุตำแหน่งอาคารได้ทันที",
+    body: "ทีมฝ่ายสวัสดิการสภานักเรียนจะรวบรวมรายการแจ้งซ่อมและข้อเสนอแนะด้านสถานที่เพื่อส่งต่อให้ฝ่ายบริหารกิจการนักเรียนตรวจสอบและดำเนินการแก้ไขตามลำดับความเร่งด่วน",
+  },
+];
+
+// รายชื่อคณะกรรมการสภานักเรียนจริง 30 คน แบ่งตาม 5 ฝ่ายงาน
+const COMMITTEE = [
+  // ฝ่ายบริหาร (5)
+  { initials: "น", name: "นายธนต เรืองพงษ์สาร", nickname: "นอร์ท", classRoom: "ม.5/1", role: "ประธานนักเรียน", dept: "ฝ่ายบริหาร" },
+  { initials: "น", name: "นายธนัต เรืองพงษ์สาร", nickname: "นาย", classRoom: "ม.5/4", role: "รองประธานนักเรียนคนที่ 1", dept: "ฝ่ายบริหาร" },
+  { initials: "ฟ", name: "นางสาวเบญจพร เรืองสว่าง", nickname: "เฟริน", classRoom: "ม.5/1", role: "รองประธานนักเรียนคนที่ 2", dept: "ฝ่ายบริหาร" },
+  { initials: "ส", name: "นายสุกฤษฎิ์ แดงเจริญ", nickname: "สกาย", classRoom: "ม.5/1", role: "เลขานุการ", dept: "ฝ่ายบริหาร" },
+  { initials: "ต", name: "นางสาวมานิตา ฮวบศรี", nickname: "แตงโม", classRoom: "ม.5/1", role: "ผู้ช่วยเลขานุการ", dept: "ฝ่ายบริหาร" },
+
+  // ฝ่ายวิชาการ (3)
+  { initials: "บ", name: "นายศุภกฤต หารคำ", nickname: "โบ๊ท", classRoom: "ม.5/2", role: "หัวหน้าฝ่ายวิชาการ", dept: "ฝ่ายวิชาการ" },
+  { initials: "อ", name: "นางสาวณีรภัทร์ แก้วพรหม", nickname: "ออม", classRoom: "ม.5/3", role: "งานวิชาการ", dept: "ฝ่ายวิชาการ" },
+  { initials: "น", name: "นางสาวอาริษา สังข์สูงเนิน", nickname: "น้ำ", classRoom: "ม.5/1", role: "งานประเมินผล", dept: "ฝ่ายวิชาการ" },
+
+  // ฝ่ายบริหารกิจการ (9)
+  { initials: "อ", name: "นายวีรภัทร์ ทองดี", nickname: "โอ๊ต", classRoom: "ม.5/1", role: "หัวหน้าฝ่ายบริหารกิจการ", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "อ", name: "นายนนทิวรรธน์ พงษ์พานิช", nickname: "อั้ม", classRoom: "ม.5/4", role: "หัวหน้าสารวัตรนักเรียน", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "บ", name: "นายฐิติพงศ์ พิมพ์เงิน", nickname: "บาส", classRoom: "ม.5/1", role: "สารวัตรนักเรียน", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "ต", name: "นายภควัต พูลสวัสดิ์", nickname: "โต้", classRoom: "ม.5/1", role: "สารวัตรนักเรียน", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "ป", name: "นายณัฐวุฒิ นาคสนธิ์", nickname: "เปา", classRoom: "ม.5/4", role: "สารวัตรนักเรียน", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "ป", name: "นางสาวอริศรา สวัสดิภาพ", nickname: "ปอย", classRoom: "ม.5/1", role: "หัวหน้านันทนาการและกีฬา", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "ห", name: "นางสาวศดานันท์ กรองทอง", nickname: "ไหม", classRoom: "ม.5/4", role: "นันทนาการและกีฬา", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "อ", name: "นางสาวนภัส อนันทสุข", nickname: "แอร์", classRoom: "ม.5/3", role: "นันทนาการและกีฬา", dept: "ฝ่ายบริหารกิจการ" },
+  { initials: "พ", name: "นางสาวเพ็ญประภา คูณแก้ว", nickname: "พลอย", classRoom: "ม.5/3", role: "นันทนาการและกีฬา", dept: "ฝ่ายบริหารกิจการ" },
+
+  // ฝ่ายบริหารงบประมาณ (3)
+  { initials: "ก", name: "นางสาววีรินทร์ หากระสังข์", nickname: "กวาง", classRoom: "ม.5/1", role: "หัวหน้าบริหารงบประมาณ", dept: "ฝ่ายบริหารงบประมาณ" },
+  { initials: "ต", name: "นางสาวปัทมาพร อุ่นปวง", nickname: "ตูน", classRoom: "ม.5/1", role: "งานงบประมาณ (เหรัญญิก)", dept: "ฝ่ายบริหารงบประมาณ" },
+  { initials: "ต", name: "นายวงศกร สอนเฒ่า", nickname: "เติ้ล", classRoom: "ม.5/4", role: "งานพัสดุครุภัณฑ์", dept: "ฝ่ายบริหารงบประมาณ" },
+
+  // ฝ่ายบริหารงานทั่วไป (10)
+  { initials: "ห", name: "นางสาวกฤษติยาภรณ์ วันดี", nickname: "หยก", classRoom: "ม.5/1", role: "หัวหน้าฝ่ายบริหารงานทั่วไป", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "ข", name: "นางสาวทิพนภา ดาวแก้ว", nickname: "ข้าว", classRoom: "ม.5/4", role: "ประชาสัมพันธ์", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "บ", name: "นางสาวลภัสรดา แก่นไทยศรีตระกูล", nickname: "โบว์", classRoom: "ม.5/1", role: "ประชาสัมพันธ์", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "ก", name: "นายธนชัย สืบศรี", nickname: "เก้อ", classRoom: "ม.5/1", role: "ปฏิคม", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "จ", name: "นางสาวพิชามญชุ์ คชะ", nickname: "เจล", classRoom: "ม.5/3", role: "ปฏิคม", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "บ", name: "นายชยางกูร บรรดาสิทธิ์", nickname: "เบส", classRoom: "ม.5/1", role: "อาคารสถานที่และสิ่งแวดล้อม", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "บ", name: "นายปภังกร ศรีบัวเหม", nickname: "ไบร์ท", classRoom: "ม.5/1", role: "อาคารสถานที่และสิ่งแวดล้อม", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "ป", name: "นายธนภัทร จันทร์เล็ก", nickname: "ปอน", classRoom: "ม.5/2", role: "โสตทัศนูปกรณ์", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "ม", name: "นายวราวุธ อิ่มเอิบ", nickname: "เมียร์", classRoom: "ม.5/1", role: "โสตทัศนูปกรณ์", dept: "ฝ่ายบริหารงานทั่วไป" },
+  { initials: "ซ", name: "นายธนวัสตร์ พงษ์ศิริปรีดา", nickname: "ซูกัส", classRoom: "ม.5/4", role: "โสตทัศนูปกรณ์", dept: "ฝ่ายบริหารงานทั่วไป" },
+];
+
+const FAQ_ITEMS = [
+  {
+    q: "ส่งข้อเสนอแนะแบบไม่ระบุตัวตนปลอดภัยจริงไหม",
+    a: "เมื่อเลือกส่งแบบไม่ระบุตัวตน ระบบจะไม่ขอชื่อ ห้อง หรือข้อมูลติดต่อกลับของคุณ คณะกรรมการจะเห็นเฉพาะหมวดหมู่และเนื้อหาเรื่องที่ส่งเข้ามาเท่านั้น",
+  },
+  {
+    q: "หลังส่งเรื่องแล้ว สภานักเรียนใช้เวลาพิจารณากี่วัน",
+    a: "คณะกรรมการจะรวบรวมเรื่องเข้าวาระการประชุมประจำสัปดาห์ หากเป็นเรื่องเร่งด่วนด้านความปลอดภัยหรือสถานที่ชำรุดจะประสานงานกับครูที่ปรึกษาทันที",
+  },
+  {
+    q: "สามารถติดตามความคืบหน้าของเรื่องที่ส่งได้อย่างไร",
+    a: "หลังส่งฟอร์มสำเร็จคุณจะได้รับรหัสติดตามเรื่อง เช่น MNR 2569 001 สามารถนำรหัสนี้มาสอบถามความคืบหน้าได้ที่ห้องสภานักเรียนหรือติดตามจากประกาศสรุปผล",
+  },
+  {
+    q: "ข้อมูลที่ส่งผ่านหน้าเว็บนี้ถูกเก็บไว้ที่ไหน",
+    a: "เวอร์ชันต้นแบบนี้บันทึกประวัติการส่งไว้ในเบราว์เซอร์เครื่องของคุณเพื่อให้ทดสอบระบบได้ทันที และสามารถเชื่อมต่อกับ Google Sheets หรือฐานข้อมูลของโรงเรียนเพิ่มเติมได้",
+  },
+  {
+    q: "นักเรียนทุกระดับชั้นสามารถเข้าร่วมกิจกรรม MNR Star Awards ได้ไหม",
+    a: "นักเรียนทุกระดับชั้นสามารถติดตามเกณฑ์การสมัคร ตารางซ้อมเดิน และรายละเอียดการร่วมโหวต Popular Vote ได้จากประกาศของฝ่ายประชาสัมพันธ์สภานักเรียน",
+  },
+  {
+    q: "หากต้องการติดต่อสภานักเรียนโดยตรงต้องทำอย่างไร",
+    a: "สามารถติดต่อผ่านตัวแทนห้องเรียน หัวหน้าฝ่ายงานที่เกี่ยวข้อง หรือส่งเรื่องผ่านแบบฟอร์มด้านบนพร้อมระบุช่องทางติดต่อกลับได้เลย",
+  },
+];
+
+const LEGAL_COPY = {
+  privacy: {
+    badge: "ความเป็นส่วนตัว",
+    title: "นโยบายความเป็นส่วนตัวของกล่องรับเรื่อง",
+    body: "สภานักเรียนเก็บเฉพาะข้อมูลที่คุณเลือกกรอกเพื่อใช้ประกอบการพิจารณาและแก้ไขปัญหาภายในโรงเรียนเท่านั้น หากคุณเลือกส่งแบบไม่ระบุตัวตน จะไม่มีการบันทึกชื่อหรือช่องทางติดต่อกลับ และข้อมูลจะไม่ถูกเผยแพร่ต่อสาธารณะในลักษณะที่ระบุตัวผู้แจ้งได้",
+  },
+  terms: {
+    badge: "แนวทางการใช้งาน",
+    title: "มารยาทและแนวทางการส่งข้อเสนอแนะ",
+    body: "ขอความร่วมมือนักเรียนใช้ถ้อยคำสุภาพ ระบุสถานที่หรือรายละเอียดอย่างชัดเจนตามข้อเท็จจริง และงดการพาดพิงหรือกล่าวหาบุคคลอื่นโดยไม่มีมูล เพื่อให้สภานักเรียนสามารถนำข้อเสนอไปประสานงานต่อได้อย่างมีประสิทธิภาพ",
+  },
+};
+
+const STORAGE_KEY = "mnr_council_feedback_v2";
+const THEME_KEY = "mnr_theme";
+
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// Theme Toggle (Light default / Dark)
+const themeToggle = document.getElementById("themeToggle");
+if (themeToggle) {
+  const applyTheme = (theme) => {
+    const isDark = theme === "dark";
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+  };
+
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+  themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {}
+  });
+}
+
+// Mobile Menu Toggle
+const menuToggle = document.getElementById("menuToggle");
+const mobileMenu = document.getElementById("mobileMenu");
+function setMenuOpen(open) {
+  if (!menuToggle || !mobileMenu) return;
+  menuToggle.classList.toggle("open", open);
+  mobileMenu.classList.toggle("open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  mobileMenu.setAttribute("aria-hidden", String(!open));
+  document.body.style.overflow = open ? "hidden" : "";
+}
+
+if (menuToggle && mobileMenu) {
+  menuToggle.addEventListener("click", () => {
+    setMenuOpen(!mobileMenu.classList.contains("open"));
+  });
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+}
+
+// Scroll reveals via IntersectionObserver (once only)
+const revealElements = document.querySelectorAll(".reveal");
+if (revealElements.length) {
+  const revealObserver = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealElements.forEach((el) => revealObserver.observe(el));
+}
+
+// Tagline Word-by-Word Scroll Reveal (Homepage only)
+const taglineEl = document.getElementById("taglineReveal");
+if (taglineEl) {
+  const rawText = taglineEl.textContent.trim();
+  const segments =
+    typeof Intl !== "undefined" && Intl.Segmenter
+      ? Array.from(new Intl.Segmenter("th", { granularity: "word" }).segment(rawText), (s) => s.segment)
+      : rawText.split(/(\s+)/);
+
+  taglineEl.innerHTML = segments
+    .map((seg) => (seg.trim() ? `<span class="reveal-word">${escapeHtml(seg)}</span>` : seg))
+    .join("");
+
+  const words = Array.from(taglineEl.querySelectorAll(".reveal-word"));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reducedMotion) {
+    words.forEach((w) => w.classList.add("lit"));
+  } else {
+    let ticking = false;
+    const updateTagline = () => {
+      ticking = false;
+      const rect = taglineEl.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (vh * 0.78 - rect.top) / (rect.height + vh * 0.25)));
+      const litCount = Math.floor(progress * words.length);
+      words.forEach((word, idx) => {
+        word.classList.toggle("lit", idx < litCount);
+      });
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateTagline);
+        }
+      },
+      { passive: true }
+    );
+    updateTagline();
+  }
+}
+
+// Modal handling (shared across all pages)
+const detailModal = document.getElementById("detailModal");
+const modalBadge = document.getElementById("modalBadge");
+const modalTitle = document.getElementById("modalTitle");
+const modalDate = document.getElementById("modalDate");
+const modalBody = document.getElementById("modalBody");
+const modalClose = document.getElementById("modalClose");
+
+function openModal({ badge, title, date, body }) {
+  if (!detailModal) return;
+  modalBadge.textContent = badge;
+  modalTitle.textContent = title;
+  modalDate.textContent = date || "";
+  modalDate.hidden = !date;
+  modalBody.textContent = body;
+  detailModal.hidden = false;
+}
+
+function closeModal() {
+  if (!detailModal) return;
+  detailModal.hidden = true;
+}
+
+if (modalClose && detailModal) {
+  modalClose.addEventListener("click", closeModal);
+  detailModal.addEventListener("click", (e) => {
+    if (e.target === detailModal) closeModal();
+  });
+}
+
+document.querySelectorAll("[data-legal]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const content = LEGAL_COPY[btn.dataset.legal];
+    if (content) openModal(content);
+  });
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (detailModal && !detailModal.hidden) closeModal();
+    if (mobileMenu && mobileMenu.classList.contains("open")) setMenuOpen(false);
+  }
+});
+
+// Star Awards Timeline (events.html)
+const timelineList = document.getElementById("timelineList");
+const roundFilters = document.getElementById("roundFilters");
+if (timelineList) {
+  const renderTimeline = (roundKey = "prelim") => {
+    const rows = STAR_AWARDS_SCHEDULE[roundKey] || [];
+    timelineList.innerHTML = rows
+      .map(
+        (item) => `
+        <div class="timeline-row">
+          <span class="mono caption-1 timeline-time">${item.time}</span>
+          <div>
+            <h3 class="title-2">${item.title}</h3>
+            <p class="body-6 timeline-detail">${item.detail}</p>
+          </div>
+          <span class="caption-3 timeline-tag">${item.tag}</span>
+        </div>
+      `
+      )
+      .join("");
+  };
+
+  renderTimeline("prelim");
+
+  if (roundFilters) {
+    roundFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      roundFilters.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      renderTimeline(btn.dataset.round);
+    });
+  }
+}
+
+// News (index.html with data-limit="3" and news.html with search + filter)
+const newsGrid = document.getElementById("newsGrid");
+const newsFilters = document.getElementById("newsFilters");
+const newsSearch = document.getElementById("newsSearch");
+if (newsGrid) {
+  let activeNewsFilter = "all";
+  let newsQuery = "";
+  const limit = Number(newsGrid.dataset.limit || 0);
+
+  const renderNews = () => {
+    let items = NEWS_ITEMS.filter((n) => {
+      const matchCat = activeNewsFilter === "all" || n.category === activeNewsFilter;
+      const q = newsQuery.trim().toLowerCase();
+      const matchQuery = !q || n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q) || n.category.toLowerCase().includes(q);
+      return matchCat && matchQuery;
+    });
+    if (limit > 0) items = items.slice(0, limit);
+
+    if (!items.length) {
+      newsGrid.innerHTML = `<div class="empty-state body-6">ไม่พบข่าวสารที่ตรงกับคำค้นหา</div>`;
+      return;
+    }
+
+    newsGrid.innerHTML = items
+      .map(
+        (item) => `
+        <article class="news-card">
+          <div class="news-card-meta">
+            <span class="caption-3 pill-cat">${item.category}</span>
+            <span class="caption-4 news-date">${item.date}</span>
+          </div>
+          <h4 class="title-2">${item.title}</h4>
+          <p class="body-6 news-summary">${item.summary}</p>
+          <button type="button" class="text-action button-sm" data-news-id="${item.id}">
+            อ่านรายละเอียดทั้งหมด →
+          </button>
+        </article>
+      `
+      )
+      .join("");
+  };
+
+  renderNews();
+
+  newsGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-news-id]");
+    if (!btn) return;
+    const item = NEWS_ITEMS.find((n) => n.id === Number(btn.dataset.newsId));
+    if (item) openModal({ badge: item.category, title: item.title, date: item.date, body: item.body });
+  });
+
+  if (newsFilters) {
+    newsFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      newsFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeNewsFilter = btn.dataset.filter;
+      renderNews();
+    });
+  }
+
+  if (newsSearch) {
+    newsSearch.addEventListener("input", (e) => {
+      newsQuery = e.target.value;
+      renderNews();
+    });
+  }
+}
+
+// Committee (committee.html with 5 department tabs + search)
+const committeeGrid = document.getElementById("committeeGrid");
+const committeeFilters = document.getElementById("committeeFilters");
+const committeeSearch = document.getElementById("committeeSearch");
+if (committeeGrid) {
+  let activeDept = "ฝ่ายบริหาร";
+  let memberQuery = "";
+
+  const renderCommittee = () => {
+    const q = memberQuery.trim().toLowerCase();
+    const list = COMMITTEE.filter((m) => {
+      const matchQuery =
+        !q ||
+        m.name.toLowerCase().includes(q) ||
+        m.nickname.toLowerCase().includes(q) ||
+        m.classRoom.toLowerCase().includes(q) ||
+        m.role.toLowerCase().includes(q) ||
+        m.dept.toLowerCase().includes(q);
+      // When typing a search query, search across all 30 members
+      if (q) return matchQuery;
+      return activeDept === "all" || m.dept === activeDept;
+    });
+
+    if (!list.length) {
+      committeeGrid.innerHTML = `<div class="empty-state body-6">ไม่พบรายชื่อที่ตรงกับคำค้นหา</div>`;
+      return;
+    }
+
+    committeeGrid.innerHTML = list
+      .map(
+        (m) => `
+        <article class="member-card">
+          <div class="avatar-circle title-2" aria-hidden="true">${m.initials}</div>
+          <h3 class="title-3">${m.name}</h3>
+          <span class="caption-3 member-role">${m.role}</span>
+          <span class="caption-4 member-meta">ชื่อเล่น ${m.nickname} · ${m.classRoom}</span>
+          <span class="caption-4 member-dept">${m.dept}</span>
+        </article>
+      `
+      )
+      .join("");
+  };
+
+  renderCommittee();
+
+  if (committeeFilters) {
+    committeeFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      committeeFilters.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+      activeDept = btn.dataset.dept;
+      renderCommittee();
+    });
+  }
+
+  if (committeeSearch) {
+    committeeSearch.addEventListener("input", (e) => {
+      memberQuery = e.target.value;
+      renderCommittee();
+    });
+  }
+}
+
+// FAQ (feedback.html)
+const faqList = document.getElementById("faqList");
+if (faqList) {
+  faqList.innerHTML = FAQ_ITEMS.map(
+    (item, idx) => `
+    <div class="faq-item">
+      <button type="button" class="faq-trigger title-3" aria-expanded="false" data-faq="${idx}">
+        <span>${item.q}</span>
+        <svg class="faq-icon" width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+          <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/>
+        </svg>
+      </button>
+      <div class="faq-answer body-6" hidden>${item.a}</div>
+    </div>
+  `
+  ).join("");
+
+  faqList.addEventListener("click", (e) => {
+    const btn = e.target.closest(".faq-trigger");
+    if (!btn) return;
+    const item = btn.closest(".faq-item");
+    const answer = item.querySelector(".faq-answer");
+    const willOpen = !item.classList.contains("open");
+    item.classList.toggle("open", willOpen);
+    btn.setAttribute("aria-expanded", String(willOpen));
+    answer.hidden = !willOpen;
+  });
+}
+
+// Feedback Form (feedback.html)
+const feedbackForm = document.getElementById("feedbackForm");
+if (feedbackForm) {
+  const anonymousCheckbox = document.getElementById("anonymous");
+  const contactGroup = document.getElementById("contactGroup");
+  const formStatus = document.getElementById("formStatus");
+  const recentCount = document.getElementById("recentCount");
+  const recentContent = document.getElementById("recentContent");
+
+  anonymousCheckbox.addEventListener("change", () => {
+    contactGroup.hidden = anonymousCheckbox.checked;
+  });
+
+  const loadSubmissions = () => {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  };
+
+  const renderSubmissions = () => {
+    const list = loadSubmissions();
+    recentCount.textContent = `${list.length} รายการ`;
+    if (!list.length) {
+      recentContent.innerHTML = `
+        <div class="empty-state body-6">
+          ยังไม่มีรายการที่คุณส่งไว้ในเครื่องนี้ กรอกแบบฟอร์มด้านข้างเพื่อรับรหัสติดตามเรื่องแรกของคุณ
+        </div>
+      `;
+      return;
+    }
+
+    recentContent.innerHTML = `
+      <ul class="recent-list">
+        ${list
+          .slice(0, 4)
+          .map(
+            (item) => `
+            <li>
+              <span class="body-6">${escapeHtml(item.subject)}</span>
+              <span class="mono caption-4 ticket-code">${item.ticket}</span>
+            </li>
+          `
+          )
+          .join("")}
+      </ul>
+    `;
+  };
+
+  const setFieldError = (inputId, errorId, message) => {
+    const input = document.getElementById(inputId);
+    const err = document.getElementById(errorId);
+    input.classList.toggle("invalid", Boolean(message));
+    err.textContent = message;
+  };
+
+  renderSubmissions();
+
+  feedbackForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    formStatus.hidden = true;
+
+    const category = document.getElementById("category").value;
+    const grade = document.getElementById("grade").value;
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const isAnon = anonymousCheckbox.checked;
+    const contact = document.getElementById("contact").value.trim();
+
+    let valid = true;
+    if (!category) {
+      setFieldError("category", "categoryError", "กรุณาเลือกประเภทเรื่องก่อนส่ง");
+      valid = false;
+    } else {
+      setFieldError("category", "categoryError", "");
+    }
+
+    if (subject.length < 4) {
+      setFieldError("subject", "subjectError", "กรุณากรอกหัวข้อเรื่องอย่างน้อย 4 ตัวอักษร");
+      valid = false;
+    } else {
+      setFieldError("subject", "subjectError", "");
+    }
+
+    if (message.length < 10) {
+      setFieldError("message", "messageError", "กรุณากรอกรายละเอียดอย่างน้อย 10 ตัวอักษรเพื่อให้ทีมงานตรวจสอบได้");
+      valid = false;
+    } else {
+      setFieldError("message", "messageError", "");
+    }
+
+    if (!valid) return;
+
+    const list = loadSubmissions();
+    const ticket = `MNR 2569 ${String(list.length + 1).padStart(3, "0")}`;
+
+    list.unshift({
+      ticket,
+      category,
+      grade,
+      subject,
+      message,
+      contact: isAnon ? "ไม่ระบุตัวตน" : contact || "ไม่ระบุ",
+      createdAt: new Date().toISOString(),
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    feedbackForm.reset();
+    anonymousCheckbox.checked = true;
+    contactGroup.hidden = true;
+    renderSubmissions();
+
+    formStatus.textContent = `บันทึกเรื่องเรียบร้อยแล้ว รหัสติดตามของคุณคือ ${ticket}`;
+    formStatus.hidden = false;
+  });
+}
