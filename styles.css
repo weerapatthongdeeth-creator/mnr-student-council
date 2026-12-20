@@ -826,6 +826,43 @@ textarea {
   transform: translateY(-2px);
 }
 
+.news-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--r-lg);
+  display: block;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-3);
+}
+
+/* Skeleton Loader (B9 — shaped like cards, no circular spinners) */
+.skeleton-card {
+  background: var(--bg-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-2xl);
+  padding: var(--sp-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-200);
+}
+
+.skeleton-line {
+  height: 16px;
+  border-radius: var(--r-md);
+  background: var(--bg-3);
+  animation: mnr-pulse 1.4s var(--ease-out) infinite;
+}
+
+.skeleton-line.short { width: 38%; height: 12px; }
+.skeleton-line.title { width: 82%; height: 22px; }
+.skeleton-line.full { width: 100%; }
+
+@keyframes mnr-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
 .news-card-meta {
   display: flex;
   align-items: center;
@@ -1385,6 +1422,9 @@ textarea {
   }
   .reveal-word {
     color: var(--text-primary);
+  }
+  .skeleton-line {
+    animation: none;
   }
 }
 
